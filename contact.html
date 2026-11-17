@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Menro Productions</title>
+<meta name="description" content="Start a project with Menro Productions. WhatsApp us or send an enquiry.">
+<link rel="icon" href="assets/img/menro-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,600;1,400&family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="contact">
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Start a project</h1>
+      <p class="lede">Two ways to begin. Pick the one that suits you.</p>
+    </div>
+  </section>
+
+  <section class="section--tight" style="padding-bottom:clamp(72px,11vw,160px)">
+    <div class="wrap contact-grid">
+
+      <div class="route">
+        <h2>WhatsApp Menro</h2>
+        <p>The quickest way to reach us. Tell us what you are planning.</p>
+        <a class="btn btn--red" data-wa>WhatsApp Menro</a>
+        <ul class="channels" data-render="channels"></ul>
+      </div>
+
+      <div class="route" id="enquiry" style="scroll-margin-top:100px">
+        <h2>Send an enquiry</h2>
+        <p>A few details help us come back with something useful.</p>
+        <form class="form" id="enquiry-form">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="f-company">Company / brand</label><input id="f-company" name="company" required autocomplete="organization"></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+          <div class="field"><label for="f-type">Project type</label><select id="f-type" name="type" required data-render="project-types"></select></div>
+          <div class="field"><label for="f-timeline">Expected timeline (optional)</label>
+            <select id="f-timeline" name="timeline">
+              <option value="">Select one</option>
+              <option>As soon as possible</option>
+              <option>Within a month</option>
+              <option>In 1 to 3 months</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+          <div class="field full"><label for="f-budget">Budget range (optional)</label><input id="f-budget" name="budget"></div>
+          <div class="field full"><label for="f-brief">Your brief</label><textarea id="f-brief" name="brief" required placeholder="What are you making, and what is it for?"></textarea></div>
+          <div class="full">
+            <button class="btn btn--ghost" type="submit">Send an enquiry</button>
+            <p class="form-status" role="status"></p>
+            <p class="tag-row" style="margin-top:10px">
+              <span class="todo">Needs change: connect the form to the business inbox (until an email is confirmed, it opens WhatsApp with the details filled in)</span>
+              <span class="todo">Needs change: confirm form fields and response time</span>
+            </p>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+<script src="js/site-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work | Menro Productions</title>
+<meta name="description" content="Videography, photography and case studies from Menro Productions.">
+<link rel="icon" href="assets/img/menro-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,600;1,400&family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="work">
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Work</p>
+      <h1>Work</h1>
+      <p class="lede">Films, photographs and selected projects.</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="switcher" role="tablist" aria-label="Work categories">
+        <button role="tab" data-panel="all" aria-selected="true">All</button>
+        <button role="tab" data-panel="videography" aria-selected="false">Videography</button>
+        <button role="tab" data-panel="photography" aria-selected="false">Photography</button>
+        <button role="tab" data-panel="case-studies" aria-selected="false">Case studies</button>
+      </div>
+
+      <div class="panel" id="all" role="tabpanel">
+        <div class="mixed-grid" data-render="work-all"></div>
+        <p class="tag-row" style="margin-top:22px">
+          <span class="todo" data-if-no-photos>Needs change: photography selections to join this grid</span>
+          <span class="todo">Needs change: add MAM and Sirasa projects</span>
+        </p>
+      </div>
+
+      <div class="panel" id="videography" role="tabpanel" hidden>
+        <div class="chips" role="group" aria-label="Filter by industry" data-filter-for="video-grid"></div>
+        <div class="reel-grid" id="video-grid" data-render="reels-all"></div>
+        <p style="margin-top:22px"><span class="todo">Needs change: add MAM and Sirasa projects, and project descriptions</span></p>
+      </div>
+
+      <div class="panel" id="photography" role="tabpanel" hidden>
+        <div class="chips" role="group" aria-label="Filter by industry" data-filter-for="photo-grid"></div>
+        <p style="margin-bottom:22px" data-if-no-photos><span class="todo">Needs change: final photography selections (files go in assets/img/work/)</span></p>
+        <div class="photo-grid" id="photo-grid" data-render="photos-all"></div>
+      </div>
+
+      <div class="panel" id="case-studies" role="tabpanel" hidden>
+        <article class="case">
+          <div class="ph ph--16x9"><img src="assets/img/menro-icon.svg" alt=""><span class="todo">Needs change: case study visuals</span></div>
+          <div>
+            <div class="tag-row"><span class="tag">AK</span><span class="tag">Clothing brand</span></div>
+            <h2 style="margin-top:20px">AK Origin</h2>
+            <p class="lede">Photography through to high-end reels for a clothing brand.</p>
+            <ul class="case-steps">
+              <li><strong>The brief</strong><span class="todo">Needs change: to be supplied</span></li>
+              <li><strong>The approach</strong><span class="todo">Needs change: to be supplied</span></li>
+              <li><strong>The production</strong><span class="todo">Needs change: to be supplied</span></li>
+              <li><strong>The final work</strong><span class="todo">Needs change: to be supplied</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line closing">
+    <div class="wrap reveal">
+      <p class="eyebrow">Have a project in mind?</p>
+      <h2>Let's talk about it.</h2>
+      <div class="btn-row">
+        <a class="btn btn--red" data-wa>WhatsApp Menro</a>
+        <a class="btn btn--ghost" href="contact.html#enquiry">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="js/site-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | Menro Productions</title>
+<meta name="description" content="Commercial and brand films, photography, fashion, product, corporate and social media content production, from concept to final delivery.">
+<link rel="icon" href="assets/img/menro-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,600;1,400&family=League+Spartan:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="services">
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1>Services</h1>
+      <p class="lede">One team for the whole brief, from concept to final delivery.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" data-render="services"></div>
+  </section>
+
+  <section class="section section--line">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Full capability</p>
+          <h2>Everything we do</h2>
+        </div>
+      </div>
+      <div class="acc-group" data-render="capabilities"></div>
+      <div style="margin-top:clamp(40px,6vw,72px)" class="reveal">
+        <p class="eyebrow">Focus areas</p>
+        <div class="tag-row" data-render="focus"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="our-process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Our process</p>
+          <h2>Concept to final delivery</h2>
+        </div>
+        <span class="todo">Needs change: stages to be confirmed with the team</span>
+      </div>
+      <ol class="process reveal" data-render="process"></ol>
+    </div>
+  </section>
+
+  <!-- Packages block: remove this one section to hide pricing without touching the rest of the page -->
+  <section class="section section--line" id="packages">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Fashion photography</p>
+          <h2>Packages</h2>
+        </div>
+      </div>
+      <div class="pricing">
+        <div class="reveal">
+          <div class="table-scroll">
+            <table class="price-table">
+              <thead><tr><th scope="col">Package</th><th scope="col">Price</th><th scope="col">Includes</th></tr></thead>
+              <tbody data-render="packages"></tbody>
+            </table>
+          </div>
+          <ul class="terms-list">
+            <li>Packages are studio shoots. Studio hire is paid by the client.</li>
+            <li>Outdoor shoots are quoted on request.</li>
+            <li>Packages deliver edited files only. RAW files are a paid add-on, delivered to a drive you supply.</li>
+            <li>Films, campaigns and larger productions are quoted per project.</li>
+          </ul>
+        </div>
+
+        <aside class="retainer reveal">
+          <span class="tag tag--red">Best value</span>
+          <h3>More shoots. Less spend.</h3>
+          <p class="muted" style="margin-bottom:8px">Monthly retainer for fashion photography</p>
+          <ul data-render="retainer-list"></ul>
+          <p class="retainer-price"><small>Starting from</small><span data-text="retainer.price">LKR 50,000</span></p>
+          <p class="retainer-note"><span data-text="retainer.saving"></span> <a href="terms.html">T&amp;C apply.</a></p>
+          <a class="btn btn--ghost" data-wa="Hi Menro, I would like to lock dates for the monthly fashion photography retainer.">WhatsApp to lock dates</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line closing">
+    <div class="wrap reveal">
+      <p class="eyebrow">Have a brief?</p>
+      <h2>Tell us what you need.</h2>
+      <div class="btn-row">
+        <a class="btn btn--red" data-wa>WhatsApp Menro</a>
+        <a class="btn btn--ghost" href="contact.html#enquiry">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="js/site-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
