@@ -14,10 +14,27 @@
     return 'https://wa.me/' + M.whatsapp.number + '?text=' + encodeURIComponent(message || M.whatsapp.message);
   }
   function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
-  function industryColor(name) { return (M.industries && M.industries[name]) || 'var(--soft)'; }
-  function industryChip(name) {
-    return name ? '<span class="ind"><i style="background:' + industryColor(name) + '"></i>' + esc(name) + '</span>' : '';
+  /* ---------- Pills: the one shared tag/chip style ----------
+     Each pill gets its colour (--c) from the industries list, or stays grey when it has no industry.
+     --on is the text colour used when the pill is filled (active): whichever of black or white reads better. */
+  function luminance(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return [n >> 16, (n >> 8) & 255, n & 255].map(function (v) {
+      v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }).reduce(function (sum, v, i) { return sum + v * [0.2126, 0.7152, 0.0722][i]; }, 0);
   }
+  function onColor(hex) {
+    var L = luminance(hex), white = luminance('#efeee8');
+    return (L + 0.05) / 0.05 >= (white + 0.05) / (L + 0.05) ? '#000000' : '#efeee8';
+  }
+  function pillStyle(industry) {
+    var c = M.industries && M.industries[industry];
+    return c ? ' style="--c:' + c + ';--on:' + onColor(c) + '"' : '';
+  }
+  function pill(text, industry, extra) {
+    return '<span class="pill' + (extra ? ' ' + extra : '') + '"' + pillStyle(industry) + '>' + esc(text) + '</span>';
+  }
+  function industryChip(name) { return name ? pill(name, name, 'pill--sm') : ''; }
 
   var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.1 4 4.2-1.1A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.3 14.8l-.3-.2-2.5.6.6-2.4-.2-.3A8 8 0 0 1 12 4zm4.4 10.1c-.2 0-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.7-.3-1.5-.8-2.1-1.5-.5-.6-1-1.3-1.1-1.5-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.4c.1.2 1.7 2.7 4.2 3.7.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1z"/></svg>';
   var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
@@ -35,7 +52,7 @@
       '<a class="logo" href="index.html" aria-label="Menro Productions, home"><img src="assets/img/menro-logo.svg" alt="Menro Productions"></a>' +
       '<nav class="nav" aria-label="Main">' + navLinks + '</nav>' +
       '<div class="header-actions">' +
-        '<a class="btn btn--ghost btn--small" data-wa>' + ICON_WA + 'WhatsApp</a>' +
+        '<a class="btn btn--ghost btn--small header-cta" data-wa>WhatsApp Menro</a>' +
         '<button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>' +
       '</div>' +
     '</div>';
@@ -100,7 +117,7 @@
       '<span class="reel-play">' + ICON_PLAY + '</span>' +
       '<span class="hover-ind">' + industryChip(v.industry) + '</span>' +
       (v.title ? '<span class="reel-title">' + esc(v.title) + '</span>' : '') +
-      '<span class="reel-meta"><span class="reel-client">' + esc(v.client) + '</span><span class="tag">' + esc(v.tag) + '</span></span>' +
+      '<span class="reel-meta"><span class="reel-client">' + esc(v.client) + '</span>' + pill(v.tag, null, 'pill--sm') + '</span>' +
     '</button>';
   }
   function photoCard(p, i) {
@@ -136,6 +153,12 @@
       }
       return out.join('');
     },
+    /* Home hero: up to five industry chips floating around the headline (decorative) */
+    'hero-chips': function () {
+      return Object.keys(M.industries).slice(0, 5).map(function (name, i) {
+        return pill(name, name, 'hero-chip hero-chip--' + (i + 1));
+      }).join('');
+    },
     'brands': function () {
       /* One set is repeated until it is wide enough to fill the screen, then the whole track
          is doubled so translating it by -50% loops without a seam. */
@@ -168,7 +191,7 @@
         '</details>';
       }).join('');
     },
-    'focus': function () { return M.focusAreas.map(function (f) { return '<span class="tag">' + esc(f) + '</span>'; }).join(''); },
+    'focus': function () { return M.focusAreas.map(function (f) { return pill(f, f); }).join(''); },
     'process': function () { return M.process.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join(''); },
     'packages': function () {
       return M.packages.map(function (p) {
@@ -233,14 +256,14 @@
       return Array.prototype.some.call(items, function (it) { return it.dataset.industry === name; });
     });
     if (!used.length) { bar.hidden = true; return; }
-    bar.innerHTML = '<button class="chip" aria-pressed="true" data-ind="">All industries</button>' +
+    bar.innerHTML = '<button class="pill" aria-pressed="true" data-ind="">All industries</button>' +
       used.map(function (name) {
-        return '<button class="chip" aria-pressed="false" data-ind="' + esc(name) + '"><i style="background:' + industryColor(name) + '"></i>' + esc(name) + '</button>';
+        return '<button class="pill" aria-pressed="false" data-ind="' + esc(name) + '"' + pillStyle(name) + '>' + esc(name) + '</button>';
       }).join('');
     bar.addEventListener('click', function (e) {
-      var chip = e.target.closest('.chip');
+      var chip = e.target.closest('.pill');
       if (!chip) return;
-      each('.chip', function (c) { c.setAttribute('aria-pressed', c === chip); }, bar);
+      each('.pill', function (c) { c.setAttribute('aria-pressed', c === chip); }, bar);
       Array.prototype.forEach.call(items, function (it) {
         it.hidden = !!chip.dataset.ind && it.dataset.industry !== chip.dataset.ind;
         if (!it.hidden) it.classList.add('is-in');
