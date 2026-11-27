@@ -249,7 +249,7 @@ window.MENRO = {
     ],
     points: ['Post and story crops, with your logo on every photo', 'Delivered in 5 working days'],
     priceLabel: 'Starting from',
-    price: 'LKR 50,000',
+    price: 'LKR 69,000',
     saving: 'Save LKR 20,000 every month compared with booking shoot by shoot.',
     note: '*T&C apply.',
     message: "Hi Menro, I'd like to book the monthly fashion photography package."
