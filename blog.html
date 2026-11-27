@@ -4,64 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog | Menro Productions</title>
-<meta name="description" content="The Menro Productions blog, home of Pre-Roll: the people, the process and the days on set.">
+<meta name="description" content="The Menro Productions blog.">
 <link rel="icon" href="assets/img/menro-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,600;1,400&family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>/* js flag, plus the loading screen on the first page of a session (skipped under reduced motion) */
+(function (d) { d.classList.add('js'); try { if (!sessionStorage.getItem('menro-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('is-intro'); setTimeout(function () { d.classList.remove('is-intro'); }, 9000); } } catch (e) {} })(document.documentElement);</script>
 </head>
 <body data-page="blog">
 <main>
 
-  <section class="page-head">
+  <section class="page-head grid-bg">
     <div class="wrap">
       <p class="eyebrow">Blog</p>
       <h1>Blog</h1>
-      <p class="lede">Notes from set and studio.</p>
     </div>
   </section>
 
-  <section class="section--tight" id="pre-roll" style="scroll-margin-top:90px">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Behind the scenes</p>
-          <h2>Pre-Roll</h2>
-          <p class="lede" style="margin-top:18px">The people, the process and the days on set.</p>
-          <p style="margin-top:22px"><span class="todo">Needs change: publishing format and cadence to be decided</span></p>
-        </div>
-      </div>
 
-      <div class="feed">
-
-        <article class="episode reveal">
-          <p class="episode-no">Episode 03</p>
-          <div class="ph ph--16x9"><img src="assets/img/menro-icon.svg" alt=""><span class="todo">Needs change: BTS video or photo set</span></div>
-          <h3 class="episode-title"><span class="todo">Needs change: episode title</span></h3>
-          <p><span class="todo">Needs change: short caption</span></p>
-        </article>
-
-        <article class="episode reveal">
-          <p class="episode-no">Episode 02</p>
-          <div class="ph ph--16x9"><img src="assets/img/menro-icon.svg" alt=""><span class="todo">Needs change: BTS video or photo set</span></div>
-          <h3 class="episode-title"><span class="todo">Needs change: episode title</span></h3>
-          <p><span class="todo">Needs change: short caption</span></p>
-        </article>
-
-        <article class="episode reveal">
-          <p class="episode-no">Episode 01</p>
-          <div class="ph ph--16x9"><img src="assets/img/menro-icon.svg" alt=""><span class="todo">Needs change: BTS video or photo set</span></div>
-          <h3 class="episode-title"><span class="todo">Needs change: episode title</span></h3>
-          <p><span class="todo">Needs change: short caption</span></p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--line closing">
+  <section class="section section--line closing grid-bg">
     <div class="wrap reveal">
       <p class="eyebrow">Seen how we work?</p>
       <h2>Bring us your brief.</h2>

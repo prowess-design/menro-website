@@ -10,12 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,600;1,400&family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>/* js flag, plus the loading screen on the first page of a session (skipped under reduced motion) */
+(function (d) { d.classList.add('js'); try { if (!sessionStorage.getItem('menro-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('is-intro'); setTimeout(function () { d.classList.remove('is-intro'); }, 9000); } } catch (e) {} })(document.documentElement);</script>
 </head>
 <body data-page="services">
 <main>
 
-  <section class="page-head">
+  <section class="page-head grid-bg">
     <div class="wrap">
       <p class="eyebrow">Services</p>
       <h1>Services</h1>
@@ -23,11 +24,11 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap" data-render="services"></div>
+  <section class="section--tight grid-bg">
+    <div class="wrap svc-list" data-render="services"></div>
   </section>
 
-  <section class="section section--line">
+  <section class="section section--line grid-bg">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
@@ -36,14 +37,10 @@
         </div>
       </div>
       <div class="acc-group" data-render="capabilities"></div>
-      <div style="margin-top:clamp(40px,6vw,72px)" class="reveal">
-        <p class="eyebrow">Focus areas</p>
-        <div class="tag-row" data-render="focus"></div>
-      </div>
     </div>
   </section>
 
-  <section class="section section--line" id="our-process">
+  <section class="section section--line grid-bg" id="our-process">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
@@ -56,45 +53,53 @@
     </div>
   </section>
 
-  <!-- Packages block: remove this one section to hide pricing without touching the rest of the page -->
-  <section class="section section--line" id="packages">
+  <!-- Fashion photography pricing: remove this one section to hide pricing without touching the rest of the page.
+       All prices and wording come from site-data.js (packages, packagesNote, hourly, addOns, retainer). -->
+  <section class="section section--line grid-bg" id="packages">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Fashion photography</p>
-          <h2>Packages</h2>
-        </div>
-      </div>
-      <div class="pricing">
-        <div class="reveal">
-          <div class="table-scroll">
-            <table class="price-table">
-              <thead><tr><th scope="col">Package</th><th scope="col">Price</th><th scope="col">Includes</th></tr></thead>
-              <tbody data-render="packages"></tbody>
-            </table>
-          </div>
-          <ul class="terms-list">
-            <li>Packages are studio shoots. Studio hire is paid by the client.</li>
-            <li>Outdoor shoots are quoted on request.</li>
-            <li>Packages deliver edited files only. RAW files are a paid add-on, delivered to a drive you supply.</li>
-            <li>Films, campaigns and larger productions are quoted per project.</li>
-          </ul>
-        </div>
 
-        <aside class="retainer reveal">
-          <span class="pill pill--sm">Best value</span>
-          <h3>More shoots. Less spend.</h3>
-          <p class="muted" style="margin-bottom:8px">Monthly retainer for fashion photography</p>
-          <ul data-render="retainer-list"></ul>
-          <p class="retainer-price"><small>Starting from</small><span data-text="retainer.price">LKR 50,000</span></p>
-          <p class="retainer-note"><span data-text="retainer.saving"></span> <a href="terms.html">T&amp;C apply.</a></p>
-          <a class="btn btn--ghost" data-wa="Hi Menro, I would like to lock dates for the monthly fashion photography retainer.">WhatsApp to lock dates</a>
-        </aside>
+      <!-- 1. Photography packages -->
+      <div class="price-part">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">Fashion photography</p>
+            <h2>Photography packages</h2>
+          </div>
+        </div>
+        <div class="pkg-grid" data-render="packages"></div>
+        <p class="price-note" data-text="packagesNote"></p>
       </div>
+
+      <!-- 2. Hourly studio sessions -->
+      <div class="price-part" id="hourly-sessions">
+        <div class="sec-head reveal">
+          <div>
+            <h2>Hourly studio sessions</h2>
+            <p class="lede price-intro" data-text="hourly.intro"></p>
+          </div>
+        </div>
+        <div class="session-grid" data-render="sessions"></div>
+        <p class="price-extra" data-text="hourly.extra"></p>
+        <p class="price-note" data-text="hourly.note"></p>
+      </div>
+
+      <!-- 3. Add-ons -->
+      <div class="price-part" id="add-ons">
+        <div class="sec-head reveal">
+          <div><h2>Add-ons</h2></div>
+        </div>
+        <ul class="addons reveal" data-render="add-ons"></ul>
+      </div>
+
+      <!-- 4. Monthly retainer (last: the best-value offer) -->
+      <div class="price-part" id="retainer">
+        <div class="retainer reveal" data-render="retainer"></div>
+      </div>
+
     </div>
   </section>
 
-  <section class="section section--line closing">
+  <section class="section section--line closing grid-bg">
     <div class="wrap reveal">
       <p class="eyebrow">Have a brief?</p>
       <h2>Tell us what you need.</h2>

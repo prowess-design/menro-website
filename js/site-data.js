@@ -31,14 +31,15 @@ window.MENRO = {
   ],
 
   /* Industry filter chips on Work. Every photo and video has one of these.
-     A chip only appears when at least one item uses it. Colours are muted, never red. */
+     A chip only appears when at least one item uses it.
+     Text on these colours is always black (#000000): every one is 7:1 contrast or better. */
   industries: {
-    Fashion: '#c4a15e',
-    Hospitality: '#5f9e98',
-    FMCG: '#7a9e62',
-    Corporate: '#6487b0',
-    Events: '#8d7bb4',
-    Jewellery: '#c99aac'
+    Fashion: '#EE8FF5',
+    Hospitality: '#B5DEDB',
+    FMCG: '#8EC5FF',
+    Corporate: '#00A97F',
+    Events: '#FF6B35',
+    Jewellery: '#E2B84A'
   },
 
   /* YouTube videos shown in Work > Videography. `featured` ones also show on Home. */
@@ -52,7 +53,27 @@ window.MENRO = {
     { id: 'esMc5B1K61s', client: 'AK', tag: 'Reel', industry: 'Fashion' },
     { id: '9oPafsuWh_c', client: 'AK', tag: 'Reel', industry: 'Fashion' },
     { id: 'o7b1dWpWbA4', client: 'Menro', tag: 'Promo', industry: 'Fashion', title: "Got a collection worth showcasing? Let's make it stand out." },
-    { id: '1B5DBKRG_DU', client: 'Menro', tag: 'Promo', industry: 'Events', title: 'Make Your Festivities a Little More Memorable.' }
+    { id: '1B5DBKRG_DU', client: 'Menro', tag: 'Promo', industry: 'Events', title: 'Make Your Festivities a Little More Memorable.' },
+
+    /* Added 2026-11-26 from the YouTube channel (Shorts). Not featured. */
+    // Needs change: confirm client and industry (Menro promo cut from Winsor watch footage; watches could be Fashion or Jewellery)
+    { id: 'P8L1jx5Tlbc', client: 'Menro', tag: 'Promo', industry: null, title: 'Make your brand impossible to overlook.' },
+    // Needs change: confirm client and industry (Menro promo, appears to be Winsor watch footage)
+    { id: 'N982nhMSoCA', client: 'Menro', tag: 'Promo', industry: null, title: 'Make your brand impossible to overlook.' },
+    // Needs change: confirm client and industry (Menro promo cut from Winsor watch footage)
+    { id: '8krKuoo34wE', client: 'Menro', tag: 'Promo', industry: null, title: 'Make your brand impossible to overlook.' },
+    // Needs change: confirm client and industry (street vendor selling beads and necklaces, no brand visible)
+    { id: 'UxF-PsMzTGo', client: 'Menro', tag: 'Promo', industry: null, title: 'Make your brand impossible to overlook.' },
+    // Needs change: confirm client and industry (Inex Construction, Wasana Cabana project; construction is not in the industry list)
+    { id: 'kpinjRPxdIM', client: 'Inex', tag: 'Reel', industry: null },
+    // Needs change: confirm client and industry (Inex; construction is not in the industry list)
+    { id: '39hArpwjJRw', client: 'Inex', tag: 'Reel', industry: null },
+    // Needs change: confirm client and industry (Inex; construction is not in the industry list)
+    { id: 'UUHOipGOx_k', client: 'Inex', tag: 'Reel', industry: null },
+    // Needs change: confirm client (Menro promo cut from MAM Fashion Mart footage)
+    { id: 'xL0hM7gWsAg', client: 'Menro', tag: 'Promo', industry: 'Fashion', title: "Want your collection to look this good? Let's make it happen." },
+    // Needs change: confirm client (Menro promo cut from MAM Fashion Mart footage)
+    { id: 'nK8im1RkRTk', client: 'Menro', tag: 'Promo', industry: 'Fashion', title: "Got a product worth revealing? Let's make its entrance unforgettable." }
   ],
 
   /* Photos shown in Work > Photography and Work > All.
@@ -113,31 +134,135 @@ window.MENRO = {
     { group: 'Post-production', items: ['Post-production', 'Video editing', 'Motion graphics'] }
   ],
 
-  focusAreas: ['Fashion', 'Hospitality', 'FMCG', 'Corporate', 'Events', 'Jewellery', 'Campaigns'],
-
   /* Candidate stages from the brief. Not confirmed by the team yet. */
   process: ['Briefing', 'Concept development', 'Pre-production', 'Production', 'Post-production', 'Review', 'Final delivery'],
 
-  /* Prices and inclusions not supplied yet: null shows a "Needs change" tag. */
-  packages: [
-    { name: 'Bronze', price: null, includes: null },
-    { name: 'Silver', price: null, includes: null },
-    { name: 'Platinum', price: null, includes: null },
-    { name: 'Shoot by the hour', price: null, includes: 'Studio included. RAW files only.' }
-  ],
+  /* ===== Services > Fashion photography pricing (from the Fashion Photography Rate Card) =====
+     Shown on the Services page in this order: packages, hourly studio sessions, add-ons, monthly retainer.
+     Every "Book now" button opens WhatsApp with its message pre-filled. */
 
-  retainer: {
-    price: 'LKR 50,000',
-    saving: 'Saves LKR 20,000 every month compared with booking shoot by shoot.',
-    includes: ['2 shoots per month', 'Up to 20 outfits', 'Up to 60 edited photos', '5 basic reels', 'Post and story crops, with your logo on every photo', 'Delivered in 5 working days']
+  /* Photography packages: one card each.
+     key     = the lines shown on the card
+     details = the lines inside "See full details"
+     A price ending in * points to packagesNote. popular: true adds the "Most popular" badge and red border. */
+  packages: [
+    {
+      name: 'Bronze', price: 'LKR 30,000*',
+      message: "Hi Menro, I'd like to book the Bronze package.",
+      key: [
+        ['Shoot time', 'Up to 2 hours'],
+        ['Outfits / SKUs', 'Up to 10'],
+        ['Edited photos', '30 (3 per outfit)'],
+        ['Delivery', '7 working days']
+      ],
+      details: [
+        ['Editing', 'Basic'],
+        ['Lighting', '1-light setup'],
+        ['Logo placement', 'Included'],
+        ['Social media cropping', 'Included'],
+        ['Live monitoring (iPad)', 'Not included'],
+        ['Basic reel', 'Not included'],
+        ['Extra outfit', 'LKR 1,500'],
+        ['Extra hour', 'LKR 10,000']
+      ]
+    },
+    {
+      name: 'Silver', price: 'LKR 45,000*', popular: true,
+      message: "Hi Menro, I'd like to book the Silver package.",
+      key: [
+        ['Shoot time', 'Up to 3 hours'],
+        ['Outfits / SKUs', 'Up to 15'],
+        ['Edited photos', '60 (4 per outfit)'],
+        ['Delivery', '5 working days']
+      ],
+      details: [
+        ['Editing', 'Basic'],
+        ['Lighting', '1-light setup'],
+        ['Logo placement', 'Included'],
+        ['Social media cropping', 'Included'],
+        ['Live monitoring (iPad)', 'Not included'],
+        ['Basic reel', 'Not included'],
+        ['Extra outfit', 'LKR 2,000'],
+        ['Extra hour', 'LKR 12,000']
+      ]
+    },
+    {
+      name: 'Platinum', price: 'LKR 65,000*',
+      message: "Hi Menro, I'd like to book the Platinum package.",
+      key: [
+        ['Shoot time', 'Up to 4 hours'],
+        ['Outfits / SKUs', 'Up to 20'],
+        ['Edited photos', '80 (4 per outfit)'],
+        ['Delivery', '5 working days']
+      ],
+      details: [
+        ['Editing', 'Basic + 10 retouched'],
+        ['Lighting', '2-light setup'],
+        ['Logo placement', 'Included'],
+        ['Social media cropping', 'Included'],
+        ['Live monitoring (iPad)', 'Included'],
+        ['Basic reel', '3-4 outfits'],
+        ['Extra outfit', 'LKR 2,000'],
+        ['Extra hour', 'LKR 12,000']
+      ]
+    }
+  ],
+  packagesNote: '*Studio rental is charged separately. Packages include edited photos only; RAW files are available as an add-on. Outdoor shoots are quoted on request. T&C apply.',
+
+  /* Hourly studio sessions: one card each */
+  hourly: {
+    intro: 'Full studio setup with crew. You get every RAW file; editing is optional.',
+    sessions: [
+      {
+        name: 'Half day', hours: '4 hours', price: 'LKR 65,000',
+        text: 'Camera, studio lights, photographer + assistant, live monitoring.',
+        message: "Hi Menro, I'd like to book a half day studio session."
+      },
+      {
+        name: 'Full day', hours: '8 hours', price: 'LKR 115,000',
+        text: 'Same setup as half day.',
+        message: "Hi Menro, I'd like to book a full day studio session."
+      }
+    ],
+    extra: 'Additional hour: LKR 15,000 / hour. All RAW files included, sent to your drive link after final payment.',
+    note: '*T&C apply.'
   },
 
-  /* Names, bios and portraits not supplied yet. */
+  /* Add-ons: name, what it is, price */
+  addOns: [
+    { name: 'Basic video', text: 'Short basic video per outfit', price: 'LKR 2,000 / video' },
+    { name: 'Basic editing', text: 'Colour correction, cropping + logo placement (hourly sessions)', price: 'LKR 150 / image' },
+    { name: 'Retouching', text: 'Detailed retouching per photo', price: 'LKR 350 / image' },
+    { name: 'RAW files', text: 'For packages (already included in hourly sessions)', price: 'On request' },
+    { name: 'Transport', text: 'Shoots outside the studio', price: 'On request' },
+    { name: 'Rush delivery', text: 'Faster than the standard delivery time', price: 'On request' }
+  ],
+
+  /* Monthly retainer: the last pricing section */
+  retainer: {
+    line: 'More shoots. Less spend. Our best-value fashion photography package.',
+    figures: [
+      ['2', 'Shoots per month'],
+      ['20', 'Outfits (up to)'],
+      ['60', 'Edited photos (up to)'],
+      ['5', 'Basic reels']
+    ],
+    points: ['Post and story crops, with your logo on every photo', 'Delivered in 5 working days'],
+    priceLabel: 'Starting from',
+    price: 'LKR 50,000',
+    saving: 'Save LKR 20,000 every month compared with booking shoot by shoot.',
+    note: '*T&C apply.',
+    message: "Hi Menro, I'd like to book the monthly fashion photography package."
+  },
+
+  /* About > The team, shown in this order. Write roles in full (no abbreviations).
+     To add a portrait, set photo to a file path, e.g. 'assets/img/team/mazahir-mahboob.jpg' (portrait, 4:5).
+     While photo is null the card shows a placeholder with a "Needs change" tag. */
   team: [
-    { role: 'Director of Photography' },
-    { role: 'Creative Director' },
-    { role: 'Production Manager' },
-    { role: 'Producer' },
-    { role: 'Assistant' }
+    { name: 'Mazahir Mahboob', role: 'Producer', photo: null },
+    { name: 'Mazahim Mahboob', role: 'Production Manager', photo: null },
+    { name: 'Akila Madawa', role: 'Director of Photography', photo: null },
+    { name: 'Aashif Musheer', role: 'Creative Director', photo: null },
+    { name: 'Mohammed Saabith', role: 'Assistant', photo: null }
   ]
 };

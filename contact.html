@@ -10,12 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,600;1,400&family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>/* js flag, plus the loading screen on the first page of a session (skipped under reduced motion) */
+(function (d) { d.classList.add('js'); try { if (!sessionStorage.getItem('menro-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('is-intro'); setTimeout(function () { d.classList.remove('is-intro'); }, 9000); } } catch (e) {} })(document.documentElement);</script>
 </head>
 <body data-page="contact">
 <main>
 
-  <section class="page-head">
+  <section class="page-head grid-bg">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
       <h1>Start a project</h1>
@@ -23,7 +24,7 @@
     </div>
   </section>
 
-  <section class="section--tight" style="padding-bottom:clamp(72px,11vw,160px)">
+  <section class="section--tight grid-bg" style="padding-bottom:clamp(72px,11vw,160px)">
     <div class="wrap contact-grid">
 
       <div class="route">

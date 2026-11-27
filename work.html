@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work | Menro Productions</title>
-<meta name="description" content="Videography, photography and case studies from Menro Productions.">
+<meta name="description" content="Videography and photography from Menro Productions.">
 <link rel="icon" href="assets/img/menro-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,600;1,400&family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>/* js flag, plus the loading screen on the first page of a session (skipped under reduced motion) */
+(function (d) { d.classList.add('js'); try { if (!sessionStorage.getItem('menro-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('is-intro'); setTimeout(function () { d.classList.remove('is-intro'); }, 9000); } } catch (e) {} })(document.documentElement);</script>
 </head>
 <body data-page="work">
 <main>
@@ -29,7 +30,6 @@
         <button role="tab" data-panel="all" aria-selected="true">All</button>
         <button role="tab" data-panel="videography" aria-selected="false">Videography</button>
         <button role="tab" data-panel="photography" aria-selected="false">Photography</button>
-        <button role="tab" data-panel="case-studies" aria-selected="false">Case studies</button>
       </div>
 
       <div class="panel" id="all" role="tabpanel">
@@ -52,26 +52,10 @@
         <div class="photo-grid" id="photo-grid" data-render="photos-all"></div>
       </div>
 
-      <div class="panel" id="case-studies" role="tabpanel" hidden>
-        <article class="case">
-          <div class="ph ph--16x9"><img src="assets/img/menro-icon.svg" alt=""><span class="todo">Needs change: case study visuals</span></div>
-          <div>
-            <div class="tag-row"><span class="pill pill--sm">AK</span><span class="pill pill--sm">Clothing brand</span></div>
-            <h2 style="margin-top:20px">AK Origin</h2>
-            <p class="lede">Photography through to high-end reels for a clothing brand.</p>
-            <ul class="case-steps">
-              <li><strong>The brief</strong><span class="todo">Needs change: to be supplied</span></li>
-              <li><strong>The approach</strong><span class="todo">Needs change: to be supplied</span></li>
-              <li><strong>The production</strong><span class="todo">Needs change: to be supplied</span></li>
-              <li><strong>The final work</strong><span class="todo">Needs change: to be supplied</span></li>
-            </ul>
-          </div>
-        </article>
-      </div>
     </div>
   </section>
 
-  <section class="section section--line closing">
+  <section class="section section--line closing grid-bg">
     <div class="wrap reveal">
       <p class="eyebrow">Have a project in mind?</p>
       <h2>Let's talk about it.</h2>

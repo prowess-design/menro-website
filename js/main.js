@@ -4,6 +4,47 @@
   var page = document.body.dataset.page || '';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Loading screen ----------
+     The inline script in each page's <head> adds "is-intro" to <html> on the first page of a session
+     (never under reduced motion). That class shows a black cover and locks scrolling straight away;
+     here we put the video on top, and the rest of this file builds the site behind it. */
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('is-intro')) return;
+    try { sessionStorage.setItem('menro-intro', '1'); } catch (e) {}
+
+    var intro = document.createElement('div');
+    intro.className = 'intro-screen';
+    intro.innerHTML =
+      '<video muted autoplay playsinline preload="auto" aria-hidden="true">' +
+        '<source src="assets/video/loading-screen.mp4" type="video/mp4">' +
+      '</video>' +
+      '<button class="intro-skip" type="button">Skip</button>';
+    document.body.append(intro);
+
+    var video = intro.querySelector('video');
+    video.muted = true; // iOS only autoplays muted + playsinline video
+    var done = false, started = false;
+
+    function finish() {
+      if (done) return;
+      done = true;
+      root.classList.remove('is-intro');       // unlocks scrolling, removes the black cover
+      intro.classList.add('is-leaving');       // 0.5s fade (styles.css)
+      setTimeout(function () { intro.remove(); }, 600);
+    }
+
+    video.addEventListener('playing', function () { started = true; });
+    video.addEventListener('ended', finish);
+    video.addEventListener('error', finish);
+    intro.querySelector('source').addEventListener('error', finish);   // file missing or unsupported
+    intro.querySelector('.intro-skip').addEventListener('click', finish);
+    setTimeout(function () { if (!started) finish(); }, 3000);          // never started: show the site
+    setTimeout(finish, 8000);                                           // hard cap, whatever happens
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(finish);                // autoplay refused
+  })();
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -15,26 +56,16 @@
   }
   function each(sel, fn, root) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
   /* ---------- Pills: the one shared tag/chip style ----------
-     Each pill gets its colour (--c) from the industries list, or stays grey when it has no industry.
-     --on is the text colour used when the pill is filled (active): whichever of black or white reads better. */
-  function luminance(hex) {
-    var n = parseInt(hex.slice(1), 16);
-    return [n >> 16, (n >> 8) & 255, n & 255].map(function (v) {
-      v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-    }).reduce(function (sum, v, i) { return sum + v * [0.2126, 0.7152, 0.0722][i]; }, 0);
-  }
-  function onColor(hex) {
-    var L = luminance(hex), white = luminance('#efeee8');
-    return (L + 0.05) / 0.05 >= (white + 0.05) / (L + 0.05) ? '#000000' : '#efeee8';
-  }
+     Each pill gets its colour (--c) from the industries list. Pills with no industry stay white-outlined.
+     Industry tags that are not clickable (thumbnails, lightbox) get pill--fill: shown filled in their colour. */
   function pillStyle(industry) {
     var c = M.industries && M.industries[industry];
-    return c ? ' style="--c:' + c + ';--on:' + onColor(c) + '"' : '';
+    return c ? ' style="--c:' + c + '"' : '';
   }
   function pill(text, industry, extra) {
     return '<span class="pill' + (extra ? ' ' + extra : '') + '"' + pillStyle(industry) + '>' + esc(text) + '</span>';
   }
-  function industryChip(name) { return name ? pill(name, name, 'pill--sm') : ''; }
+  function industryChip(name) { return name ? pill(name, name, 'pill--sm pill--fill') : ''; }
 
   var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.1 4 4.2-1.1A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.3 14.8l-.3-.2-2.5.6.6-2.4-.2-.3A8 8 0 0 1 12 4zm4.4 10.1c-.2 0-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.7-.3-1.5-.8-2.1-1.5-.5-.6-1-1.3-1.1-1.5-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.4c.1.2 1.7 2.7 4.2 3.7.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1z"/></svg>';
   var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
@@ -128,6 +159,17 @@
   }
   var PH_PHOTO = '<div class="ph ph--4x5"><img src="assets/img/menro-icon.svg" alt=""></div>';
   function repeat(str, n) { return new Array(n + 1).join(str); }
+  /* A price like 'LKR 30,000*': the trailing * becomes a small footnote mark */
+  function priceHtml(price) {
+    var star = /\*$/.test(price);
+    return esc(price.replace(/\*$/, '')) + (star ? '<span class="fn-mark">*</span>' : '');
+  }
+  /* Label/value lines on a pricing card. "Not included" is shown greyed out. */
+  function specList(rows, cls) {
+    return '<dl class="' + cls + '">' + rows.map(function (r) {
+      return '<div><dt>' + esc(r[0]) + '</dt><dd' + (/^not included$/i.test(r[1]) ? ' class="is-no"' : '') + '>' + esc(r[1]) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
 
   function brandItem(b, hidden) {
     var inner = '<span class="brand-name"' + (b.logo ? ' hidden' : '') + '>' + esc(b.name) + '</span>' +
@@ -153,12 +195,6 @@
       }
       return out.join('');
     },
-    /* Home hero: up to five industry chips floating around the headline (decorative) */
-    'hero-chips': function () {
-      return Object.keys(M.industries).slice(0, 5).map(function (name, i) {
-        return pill(name, name, 'hero-chip hero-chip--' + (i + 1));
-      }).join('');
-    },
     'brands': function () {
       /* One set is repeated until it is wide enough to fill the screen, then the whole track
          is doubled so translating it by -50% loops without a seam. */
@@ -174,12 +210,13 @@
           '<div><h3>' + esc(s.name) + '</h3><p>' + esc(s.line) + '</p></div></a>';
       }).join('');
     },
+    /* Services: the six categories as a numbered list (number, name, description, Enquire) */
     'services': function () {
       return M.services.map(function (s, i) {
         return '<article class="svc reveal" id="' + s.id + '">' +
-          '<div class="svc-media ph ph--16x9"><img src="assets/img/menro-icon.svg" alt="">' + todo('image or loop for ' + s.name) + '</div>' +
-          '<div><span class="tile-no">0' + (i + 1) + '</span><h2>' + esc(s.name) + '</h2><p>' + esc(s.text) + '</p>' +
-          '<a class="text-link" href="contact.html#enquiry" data-enquire="' + esc(s.name) + '">Enquire</a></div></article>';
+          '<span class="svc-no">0' + (i + 1) + '</span>' +
+          '<h2>' + esc(s.name) + '</h2><p>' + esc(s.text) + '</p>' +
+          '<a class="text-link" href="contact.html#enquiry" data-enquire="' + esc(s.name) + '">Enquire</a></article>';
       }).join('');
     },
     'capabilities': function () {
@@ -191,20 +228,67 @@
         '</details>';
       }).join('');
     },
-    'focus': function () { return M.focusAreas.map(function (f) { return pill(f, f); }).join(''); },
     'process': function () { return M.process.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join(''); },
+    /* ---- Services > Fashion photography pricing ---- */
+    /* Photography packages: name, price, key lines, "See full details" dropdown, Book now */
     'packages': function () {
       return M.packages.map(function (p) {
-        return '<tr><th scope="row">' + esc(p.name) + '</th>' +
-          '<td>' + (p.price ? esc(p.price) : todo('price')) + '</td>' +
-          '<td>' + (p.includes ? esc(p.includes) : todo('inclusions')) + '</td></tr>';
+        return '<article class="pkg reveal' + (p.popular ? ' pkg--popular' : '') + '">' +
+          '<div class="pkg-top"><h3>' + esc(p.name) + '</h3>' +
+            (p.popular ? '<span class="pill pill--sm pill--badge">Most popular</span>' : '') + '</div>' +
+          '<p class="pkg-price">' + priceHtml(p.price) + '</p>' +
+          specList(p.key, 'pkg-key') +
+          '<details class="pkg-more"><summary>See full details<span class="pkg-more-icon" aria-hidden="true"></span></summary>' +
+            specList(p.details, 'pkg-key pkg-key--more') + '</details>' +
+          '<a class="btn btn--red pkg-cta" data-wa="' + esc(p.message) + '">Book now</a>' +
+        '</article>';
       }).join('');
     },
-    'retainer-list': function () { return M.retainer.includes.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join(''); },
+    /* Hourly studio sessions */
+    'sessions': function () {
+      return M.hourly.sessions.map(function (s) {
+        return '<article class="pkg session reveal">' +
+          '<div class="pkg-top"><h3>' + esc(s.name) + ' <span class="session-hours">(' + esc(s.hours) + ')</span></h3></div>' +
+          '<p class="pkg-price">' + priceHtml(s.price) + '</p>' +
+          '<p class="session-text">' + esc(s.text) + '</p>' +
+          '<a class="btn btn--red pkg-cta" data-wa="' + esc(s.message) + '">Book now</a>' +
+        '</article>';
+      }).join('');
+    },
+    /* Add-ons: a plain list, name and description on the left, price on the right */
+    'add-ons': function () {
+      return M.addOns.map(function (a) {
+        return '<li><div><p class="addon-name">' + esc(a.name) + '</p><p class="addon-text">' + esc(a.text) + '</p></div>' +
+          '<p class="addon-price">' + esc(a.price) + '</p></li>';
+      }).join('');
+    },
+    /* Monthly retainer: four big figures, two points, price, Book now */
+    'retainer': function () {
+      var r = M.retainer;
+      return '<div class="retainer-head"><p class="eyebrow">Best value</p><h2>Monthly retainer</h2>' +
+          '<p class="lede">' + esc(r.line) + '</p></div>' +
+        '<dl class="retainer-figures">' + r.figures.map(function (f) {
+          return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>';
+        }).join('') + '</dl>' +
+        '<div class="retainer-foot">' +
+          '<ul class="retainer-points">' + r.points.map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('') + '</ul>' +
+          '<div class="retainer-buy">' +
+            '<p class="retainer-price"><small>' + esc(r.priceLabel) + '</small>' + esc(r.price) + '</p>' +
+            '<p class="retainer-saving">' + esc(r.saving) + '</p>' +
+            '<a class="btn btn--red" data-wa="' + esc(r.message) + '">Book now</a>' +
+            '<p class="price-note">' + esc(r.note) + '</p>' +
+          '</div>' +
+        '</div>';
+    },
+    /* About: team cards. Portrait on top (placeholder until photo is set), then name, then role */
     'team': function () {
       return M.team.map(function (t) {
-        return '<div class="member reveal"><div class="ph ph--4x5"><img src="assets/img/menro-icon.svg" alt=""></div>' +
-          '<p class="member-role">' + esc(t.role) + '</p>' + todo('name, portrait, one line') + '</div>';
+        var portrait = t.photo
+          ? '<img class="member-photo" src="' + esc(t.photo) + '" alt="' + esc(t.name) + ', ' + esc(t.role) + '" loading="lazy">'
+          : '<div class="member-photo ph"><img src="assets/img/menro-icon.svg" alt="">' + todo('portrait') + '</div>';
+        return '<div class="member reveal">' + portrait +
+          '<p class="member-name">' + esc(t.name) + '</p>' +
+          '<p class="member-role">' + esc(t.role) + '</p></div>';
       }).join('');
     },
     'channels': function () {
@@ -239,6 +323,15 @@
     if (img.complete && !img.naturalWidth) fallback(); else img.addEventListener('error', fallback);
   });
   each('.marquee', function (m) { if (reduce) m.classList.add('is-static'); });
+
+  /* Red MENRO glow behind each closing call to action (decorative; styled in styles.css) */
+  each('.closing, .home-closing', function (s) {
+    var glow = document.createElement('div');
+    glow.className = 'cta-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    glow.innerHTML = '<span></span>';
+    s.prepend(glow);
+  });
 
   /* WhatsApp links (after rendering, so injected ones are wired too) */
   each('[data-wa]', function (a) {

@@ -10,19 +10,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,600;1,400&family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>/* js flag, plus the loading screen on the first page of a session (skipped under reduced motion) */
+(function (d) { d.classList.add('js'); try { if (!sessionStorage.getItem('menro-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('is-intro'); setTimeout(function () { d.classList.remove('is-intro'); }, 9000); } } catch (e) {} })(document.documentElement);</script>
 </head>
 <body data-page="about">
 <main>
 
-  <section class="page-head">
+  <section class="page-head grid-bg">
     <div class="wrap">
       <p class="eyebrow">About</p>
       <h1>About</h1>
     </div>
   </section>
 
-  <section class="section--tight" id="our-story">
+  <section class="section--tight grid-bg" id="our-story">
     <div class="wrap">
       <p class="eyebrow">Our story</p>
       <div class="story">
@@ -37,7 +38,7 @@
     </div>
   </section>
 
-  <section class="section section--line" id="team">
+  <section class="section section--line grid-bg" id="team">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
@@ -45,13 +46,12 @@
           <h2>The team</h2>
         </div>
       </div>
-      <div class="ph ph--16x9 reveal" style="aspect-ratio:21/9"><img src="assets/img/menro-icon.svg" alt=""><span class="todo">Needs change: group photo or BTS image</span></div>
       <div class="team-grid" data-render="team"></div>
       <p class="lede reveal" style="margin-top:clamp(32px,4vw,56px)">The core team is supported by freelancers and specialists when a project needs them.</p>
     </div>
   </section>
 
-  <section class="section section--line closing">
+  <section class="section section--line closing grid-bg">
     <div class="wrap reveal">
       <p class="eyebrow">Work with us</p>
       <h2>Start a project.</h2>

@@ -10,31 +10,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cuprum:ital,wght@0,400;0,600;1,400&family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>/* js flag, plus the loading screen on the first page of a session (skipped under reduced motion) */
+(function (d) { d.classList.add('js'); try { if (!sessionStorage.getItem('menro-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('is-intro'); setTimeout(function () { d.classList.remove('is-intro'); }, 9000); } } catch (e) {} })(document.documentElement);</script>
 </head>
 <body data-page="index">
 <main class="home">
 
   <section class="hero">
     <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
-      <source src="assets/video/showreel.mp4" type="video/mp4">
+      <source src="assets/video/menro-showreel-01.mp4" type="video/mp4">
     </video>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <div class="hero-chips" data-render="hero-chips" aria-hidden="true"></div>
         <h1>A Feeling Worth Filming.</h1>
         <p class="hero-tagline">Stories That Stay With You.</p>
         <p class="hero-descriptor" data-text="descriptor">A creative studio by Prowess Technologies</p>
-        <div class="btn-row">
-          <a class="btn btn--ghost" href="contact.html#enquiry">Send an enquiry</a>
-          <a class="btn btn--red" data-wa>WhatsApp Menro</a>
-        </div>
-        <!-- TODO (needs change): replace assets/video/showreel.mp4 with the final showreel, and add a poster image (poster="...") to the video above. -->
+        <!-- TODO (needs change): add a poster image (poster="...") to the video above, shown while the showreel loads. -->
       </div>
     </div>
   </section>
 
-  <section class="home-section intro" aria-labelledby="trusted-by">
+  <section class="home-section intro grid-bg" aria-labelledby="trusted-by">
     <div class="wrap intro-grid">
       <p class="label reveal" id="trusted-by">Trusted by</p>
       <p class="intro-statement reveal">Some things are difficult to put into words. They are meant to be experienced, felt and remembered. We turn ideas, emotions and perspectives into visual experiences that leave a lasting impression.</p>
@@ -69,7 +65,7 @@
     </div>
   </section>
 
-  <section class="home-section home-closing">
+  <section class="home-section home-closing grid-bg">
     <div class="wrap reveal">
       <h2>Stories That Stay With You.</h2>
       <div class="btn-row">
