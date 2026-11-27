@@ -1,5 +1,5 @@
 /* MENRO Productions — every swappable value lives here.
-   Anything with `todo` set shows a "Needs change" tag on the site. */
+   A value left as null shows a "Needs change" tag on the site until it is filled in. */
 window.MENRO = {
   descriptor: 'A creative studio by Prowess Technologies',
 

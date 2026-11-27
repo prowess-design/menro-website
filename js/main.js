@@ -50,6 +50,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* "Needs change" tag: shown wherever a value in site-data.js is still null (styled as .todo) */
   function todo(text) { return '<span class="todo">Needs change: ' + esc(text) + '</span>'; }
   function wa(message) {
     return 'https://wa.me/' + M.whatsapp.number + '?text=' + encodeURIComponent(message || M.whatsapp.message);
@@ -83,7 +84,7 @@
       '<a class="logo" href="index.html" aria-label="Menro Productions, home"><img src="assets/img/menro-logo.svg" alt="Menro Productions"></a>' +
       '<nav class="nav" aria-label="Main">' + navLinks + '</nav>' +
       '<div class="header-actions">' +
-        '<a class="btn btn--ghost btn--small header-cta" data-wa>WhatsApp Menro</a>' +
+        '<a class="btn btn--ghost btn--small" data-wa>WhatsApp Menro</a>' +
         '<button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>' +
       '</div>' +
     '</div>';
@@ -313,8 +314,7 @@
     var value = el.dataset.text.split('.').reduce(function (o, k) { return o && o[k]; }, M);
     if (value) el.textContent = value;
   });
-  /* Blocks that only make sense once photos exist, or only while they don't */
-  each('[data-if-photos]', function (el) { el.hidden = !M.photos.length; });
+  /* Notes that only make sense while there are no photos yet (hidden once site-data.js has photos) */
   each('[data-if-no-photos]', function (el) { el.hidden = !!M.photos.length; });
 
   /* Brand logos: a missing file falls back to the brand name */
@@ -322,7 +322,6 @@
     function fallback() { img.hidden = true; img.previousElementSibling.hidden = false; }
     if (img.complete && !img.naturalWidth) fallback(); else img.addEventListener('error', fallback);
   });
-  each('.marquee', function (m) { if (reduce) m.classList.add('is-static'); });
 
   /* Red MENRO glow behind each closing call to action (decorative; styled in styles.css) */
   each('.closing, .home-closing', function (s) {
