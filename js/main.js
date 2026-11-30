@@ -13,11 +13,16 @@
     if (!root.classList.contains('is-intro')) return;
     try { sessionStorage.setItem('menro-intro', '1'); } catch (e) {}
 
+    /* Two versions: 9x16 when the screen is taller than wide, 16x9 otherwise.
+       Chosen before the video element exists, so only that one file downloads. */
+    var portrait = window.innerHeight > window.innerWidth;
+    var src = 'assets/video/loading-screen-' + (portrait ? '9x16' : '16x9') + '.mp4';
+
     var intro = document.createElement('div');
     intro.className = 'intro-screen';
     intro.innerHTML =
       '<video muted autoplay playsinline preload="auto" aria-hidden="true">' +
-        '<source src="assets/video/loading-screen.mp4" type="video/mp4">' +
+        '<source src="' + src + '" type="video/mp4">' +
       '</video>' +
       '<button class="intro-skip" type="button">Skip</button>';
     document.body.append(intro);
@@ -43,6 +48,22 @@
     setTimeout(finish, 8000);                                           // hard cap, whatever happens
     var playing = video.play();
     if (playing && playing.catch) playing.catch(finish);                // autoplay refused
+  })();
+
+  /* ---------- Page banner ----------
+     Adds the photo (path from site-data.js, banners) behind the title in <section class="page-banner">.
+     Runs first so the image starts loading straight away; it is above the fold, so it loads with high priority.
+     width/height match the image, so it never shifts the layout (the banner's size comes from styles.css anyway). */
+  (function () {
+    var banner = document.querySelector('.page-banner');
+    var img = banner && M.banners && M.banners[page];
+    if (!img || !img.jpg) return;
+    var pic = document.createElement('picture');
+    pic.className = 'page-banner-img';
+    pic.innerHTML =
+      (img.webp ? '<source srcset="' + img.webp + '" type="image/webp">' : '') +
+      '<img src="' + img.jpg + '" alt="" width="2400" height="1340" fetchpriority="high" decoding="async">';
+    banner.prepend(pic);
   })();
 
   function esc(s) {
@@ -136,8 +157,9 @@
   float.innerHTML = ICON_WA;
   document.body.append(float);
 
-  /* Header is transparent only over the Home showreel */
-  function solid() { header.classList.toggle('is-solid', page !== 'index' || window.scrollY > 40); }
+  /* Header is transparent over the Home showreel and the page banners, solid once the page scrolls */
+  var overPhoto = page === 'index' || !!document.querySelector('.page-banner');
+  function solid() { header.classList.toggle('is-solid', !overPhoto || window.scrollY > 40); }
   solid();
   window.addEventListener('scroll', solid, { passive: true });
 

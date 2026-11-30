@@ -128,9 +128,36 @@ h3 { font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem); line-height: 1.15; letter-s
 .section--line { border-top: 1px solid var(--line); }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(32px, 5vw, 64px); }
 
-/* Title block at the top of every inner page */
+/* Title block at the top of inner pages without a banner (Work, legal pages) */
 .page-head { padding-top: clamp(140px, 18vw, 230px); padding-bottom: clamp(40px, 6vw, 80px); }
 .page-head .lede { margin-top: 24px; }
+
+/* Banner: full-width photo behind the page title (Services, Blog, About, Contact).
+   The image path for each page is in site-data.js (banners); main.js adds the image.
+   Title, eyebrow and intro line sit at the bottom left. min-height (not height) so the title never spills out on short screens. */
+.page-banner {
+  position: relative; isolation: isolate; overflow: hidden; background: var(--ink);
+  min-height: 60vh; min-height: 60svh; display: flex; align-items: flex-end;
+  padding-top: 120px; padding-bottom: clamp(40px, 6vw, 72px);
+}
+.page-banner .wrap { width: 100%; }
+.page-banner .lede { margin-top: 24px; color: var(--white-80); }
+.page-banner .eyebrow { color: var(--white-55); }
+/* The photo: fills the banner, darkened about 15% so it sits with the black site */
+.page-banner-img { position: absolute; inset: 0; z-index: -2; filter: brightness(0.85); }
+/* "center 15%": both heads start about 9% down the cover photo, so 30% cut them off on wide screens */
+.page-banner-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+/* Gradient: black at 90% at the bottom fading to 30% at the top, plus a darker band behind the header so the nav stays readable */
+.page-banner::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0) 160px),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 100%);
+}
+@media (max-width: 760px) {
+  .page-banner { min-height: 45vh; min-height: 45svh; padding-top: 104px; }
+  .page-banner-img img { object-position: 55% 30%; }
+}
 
 /* Faint grid on plain black sections (add class "grid-bg" to a section).
    Pure CSS: two 1px line gradients, faded out towards the edges with a radial mask.
@@ -307,7 +334,7 @@ button.pill:active, a.pill:active { transform: translateY(3px); box-shadow: none
   transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
   border-bottom: 1px solid transparent;
 }
-/* Transparent only over the Home showreel */
+/* Transparent over the Home showreel and page banners until the page scrolls (main.js) */
 .site-header.is-solid { background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
 /* Logo left, nav centred, CTA right */
 .site-header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; height: 76px; }
@@ -828,8 +855,9 @@ html.is-intro body::after { content: ''; position: fixed; inset: 0; z-index: 999
   transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 .intro-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
-/* 16:9 video, never cropped: black bars above and below on phones */
-.intro-screen video { width: 100%; height: 100%; object-fit: contain; background: var(--black); }
+/* Fills the screen: main.js picks the 9x16 file for portrait screens and the 16x9 file for landscape,
+   so the crop from "cover" stays small */
+.intro-screen video { width: 100%; height: 100%; object-fit: cover; background: var(--black); }
 .intro-skip {
   position: absolute; right: var(--gutter); bottom: clamp(20px, 4vh, 40px); padding: 10px 2px;
   font-family: var(--head); font-weight: 500; font-size: var(--fs-label); letter-spacing: 0.15em; text-transform: uppercase;

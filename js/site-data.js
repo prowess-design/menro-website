@@ -21,6 +21,16 @@ window.MENRO = {
     { name: 'YouTube', url: 'https://youtube.com/@menroproductions' }
   ],
 
+  /* Banner photo behind the title on these pages. To give a page its own photo, change its line.
+     jpg is required; webp is optional (a smaller copy of the same photo; delete it from the line if there is none).
+     Use a landscape photo about 2400px wide, under 400 KB. */
+  banners: {
+    services: { jpg: 'assets/img/cover-default.jpg', webp: 'assets/img/cover-default.webp' },
+    blog:     { jpg: 'assets/img/cover-default.jpg', webp: 'assets/img/cover-default.webp' },
+    about:    { jpg: 'assets/img/cover-default.jpg', webp: 'assets/img/cover-default.webp' },
+    contact:  { jpg: 'assets/img/cover-default.jpg', webp: 'assets/img/cover-default.webp' }
+  },
+
   /* Main menu. The logo links to Home, so there is no Home item. */
   nav: [
     { label: 'Work', href: 'work.html' },
